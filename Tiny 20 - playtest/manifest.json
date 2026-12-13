@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Tiny 20",
+  "version": "0.9.3",
+  "description": "Captures rolls on D&D Beyond and delivers live roll toasts to Owlbear Rodeo.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.dndbeyond.com/*",
+    "*://*.owlbear.rodeo/*",
+    "http://localhost:*/*",
+    "http://127.0.0.1:*/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.dndbeyond.com/*"
+      ],
+      "js": [
+        "main-world.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.dndbeyond.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.owlbear.rodeo/*",
+        "http://localhost:*/*",
+        "http://127.0.0.1:*/*"
+      ],
+      "js": [
+        "obr-content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "*://*.dndbeyond.com/*",
+        "*://*.owlbear.rodeo/*"
+      ],
+      "js": [
+        "dm-statblock-reader.js",
+        "dm-roller.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
